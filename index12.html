@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, My Cutiepie ❤️</title>
+
+  <meta property="og:title" content="Merry Christmas, My Cutiepie ❤️" />
+  <meta property="og:description" content="Tap the globe to shake it and unlock 7 memories." />
+  <meta property="og:url" content="https://sugamrumbacr777777-del.github.io/christmas-for-anastasia/" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --night: #07111f;
+      --night-glow: #162e4d;
+      --gold: #f6c86e;
+      --gold-soft: #ffe6a8;
+      --rose: #ff7fa3;
+      --cream: #fffdf8;
+      --glass: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 26%, var(--night-glow) 0%, var(--night) 64%, #03070d 100%);
+      color: #fff;
+      font-family: 'Quicksand', 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      padding: 28px 16px 48px;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 14% 18%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 78% 14%, rgba(255, 230, 168, 0.8), transparent),
+        radial-gradient(2px 2px at 38% 64%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(1.5px 1.5px at 86% 74%, rgba(255, 127, 163, 0.72), transparent),
+        radial-gradient(1.5px 1.5px at 22% 84%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.2px 1.2px at 62% 32%, rgba(255, 255, 255, 0.75), transparent);
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 470px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .scene {
+      display: none;
+      animation: fadeUp 0.45s ease;
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-family: 'Caveat', cursive;
+      font-size: 2.65rem;
+      line-height: 1.06;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 18px rgba(246, 200, 110, 0.35);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .globe-wrap {
+      margin: 24px auto 16px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .globe-wrap.shake {
+      animation: shakeGlobe 0.45s ease;
+    }
+
+    @keyframes shakeGlobe {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-3deg); }
+      40% { transform: translateX(8px) rotate(3deg); }
+      60% { transform: translateX(-5px) rotate(-2deg); }
+      80% { transform: translateX(5px) rotate(2deg); }
+    }
+
+    .globe {
+      width: 238px;
+      height: 238px;
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 28%, transparent 52%),
+        radial-gradient(circle at 50% 80%, #1e3a5f 0%, #0b1324 78%);
+      border: 3px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 0 32px rgba(255, 255, 255, 0.22),
+        0 18px 42px rgba(0, 0, 0, 0.5);
+      transition: box-shadow 0.5s ease, border-color 0.5s ease;
+    }
+
+    .globe.complete {
+      border-color: var(--gold);
+      box-shadow:
+        inset 0 0 36px rgba(246, 200, 110, 0.45),
+        0 0 46px rgba(246, 200, 110, 0.55);
+    }
+
+    .globe-ground {
+      position: absolute;
+      bottom: -16px;
+      left: -10%;
+      width: 120%;
+      height: 70px;
+      background: linear-gradient(180deg, #f8fafc, #cbd5e1);
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .tree-svg {
+      width: 128px;
+      height: 142px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .tree-lights circle {
+      animation: twinkle 1.6s ease-in-out infinite alternate;
+    }
+
+    .tree-lights circle:nth-child(2n) { animation-delay: 0.55s; }
+    .tree-lights circle:nth-child(3n) { animation-delay: 1.05s; }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; transform: scale(0.85); transform-origin: center; }
+      to { opacity: 1; transform: scale(1.25); transform-origin: center; }
+    }
+
+    .snow-inside {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .dot {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.85;
+      animation: fallInside 4s linear infinite;
+    }
+
+    .globe.swirl .dot {
+      animation-duration: 0.85s !important;
+    }
+
+    @keyframes fallInside {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0.9; }
+      50% { transform: translateY(120px) translateX(10px); }
+      100% { transform: translateY(242px) translateX(-8px); opacity: 0.2; }
+    }
+
+    .globe-base {
+      width: 176px;
+      height: 44px;
+      margin-top: -12px;
+      padding: 0 12px;
+      border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(180deg, #8b5a2b 0%, #5c3a1a 100%);
+      border-top: 4px solid #d4a373;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      font-family: 'Caveat', cursive;
+      font-size: 1.32rem;
+      color: var(--gold-soft);
+      font-weight: 700;
+      z-index: 5;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      color: #93c5fd;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .dots-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .prog-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(246, 200, 110, 0.45);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    .prog-dot.unlocked {
+      background: var(--gold);
+      transform: scale(1.2);
+    }
+
+    .memory-box {
+      min-height: 106px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .memory-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .memory-text {
+      font-size: 0.95rem;
+      color: #f8fafc;
+      line-height: 1.52;
+    }
+
+    .btn-gift {
+      margin-top: 18px;
+      display: none;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #1e293b;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-gift.show {
+      display: inline-block;
+    }
+
+    .letter-card {
+      margin-top: 18px;
+      background: var(--cream);
+      color: #2f2626;
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: left;
+      line-height: 1.72;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      border: 2px solid #fde68a;
+    }
+
+    .letter-heading {
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 2.05rem;
+      color: #9e2332;
+      margin-bottom: 14px;
+    }
+
+    .letter-card p {
+      margin-bottom: 13px;
+      font-size: 0.94rem;
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      font-weight: 700;
+      color: #9e2332;
+      line-height: 1.5;
+    }
+
+    .btn-back {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 10;
+      animation: fallConfetti linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="app">
+    <section id="scene-globe" class="scene active">
+      <h1>Merry Christmas,<br />My Cutiepie</h1>
+      <p class="subtitle">Tap the globe to shake it and unlock a memory.</p>
+
+      <div id="globe-wrap" class="globe-wrap" role="button" tabindex="0" aria-label="Shake the snow globe">
+        <div id="globe" class="globe">
+          <div id="snow-inside" class="snow-inside"></div>
+
+          <div class="tree" aria-hidden="true">
+            <svg class="tree-svg" viewBox="0 0 140 155">
+              <defs>
+                <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2dd4bf" />
+                  <stop offset="45%" stop-color="#15803d" />
+                  <stop offset="100%" stop-color="#064e3b" />
+                </linearGradient>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="60%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="70" cy="84" r="46" fill="rgba(253, 224, 71, 0.14)" />
+              <rect x="61" y="114" width="18" height="22" rx="3" fill="#6b3e26" />
+              <polygon points="70,22 30,72 110,72" fill="#0f5132" opacity="0.55" />
+              <polygon points="70,46 20,100 120,100" fill="#0f5132" opacity="0.55" />
+              <path d="M70 18 L104 64 L88 64 L116 98 L94 98 L124 126 L16 126 L46 98 L24 98 L52 64 L36 64 Z" fill="url(#pineGrad)" stroke="#86efac" stroke-width="1.2" stroke-linejoin="round" />
+
+              <path d="M44 62 Q70 54 96 62" fill="none" stroke="#f8fafc" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+              <path d="M33 96 Q70 86 107 96" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" opacity="0.72" />
+              <path d="M25 123 Q70 113 115 123" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+
+              <path d="M48 56 Q70 72 92 56" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="3 3" />
+              <path d="M36 89 Q70 109 104 89" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-dasharray="3 3" />
+
+              <circle cx="55" cy="63" r="4.5" fill="#ef4444" />
+              <circle cx="83" cy="61" r="4.5" fill="#facc15" />
+              <circle cx="43" cy="95" r="5" fill="#38bdf8" />
+              <circle cx="70" cy="99" r="5" fill="#fb7185" />
+              <circle cx="96" cy="94" r="5" fill="#facc15" />
+              <circle cx="54" cy="117" r="4.5" fill="#f97316" />
+              <circle cx="86" cy="118" r="4.5" fill="#ef4444" />
+
+              <g class="tree-lights">
+                <circle cx="70" cy="43" r="2.6" fill="#fef9c3" />
+                <circle cx="62" cy="79" r="2.6" fill="#fde047" />
+                <circle cx="79" cy="82" r="2.6" fill="#bae6fd" />
+                <circle cx="38" cy="116" r="2.5" fill="#fecdd3" />
+                <circle cx="102" cy="115" r="2.5" fill="#fef08a" />
+              </g>
+
+              <circle cx="70" cy="17" r="18" fill="url(#starGlow)" />
+              <polygon points="70,5 73.5,13 82,13.8 75.5,19.4 77.5,28 70,23.5 62.5,28 64.5,19.4 58,13.8 66.5,13" fill="#fde047" stroke="#f59e0b" stroke-width="0.9" />
+
+              <rect x="34" y="128" width="18" height="14" rx="2" fill="#e11d48" />
+              <rect x="42" y="128" width="2.5" height="14" fill="#fde047" />
+              <rect x="88" y="130" width="16" height="12" rx="2" fill="#0284c7" />
+              <rect x="95" y="130" width="2.5" height="12" fill="#fef08a" />
+            </svg>
+          </div>
+
+          <div class="globe-ground"></div>
+        </div>
+        <div class="globe-base">For My Sleepy Barista</div>
+      </div>
+
+      <div id="counter" class="counter">0 / 7 memories unlocked</div>
+      <div class="dots-row" id="dots-row"></div>
+
+      <div class="memory-box">
+        <div id="memory-tag" class="memory-tag">Shake the globe</div>
+        <div id="memory-text" class="memory-text">Every tap unlocks one little piece of us.</div>
+      </div>
+
+      <button id="btn-gift" class="btn-gift" type="button">Open my real gift 🎁</button>
+    </section>
+
+    <section id="scene-letter" class="scene">
+      <h2>For You, Always</h2>
+      <div class="letter-card">
+        <div class="letter-heading">My Cutiepie</div>
+        <p>So many smiles, late-night voice notes, and chaotic typos I didn’t know I needed.</p>
+        <p>
+          I know you’ve been carrying a lot lately. I know there are days when the morning shift messes with your head, days when everyone tests your patience, days when you feel like people are stealing your energy. I know you’ve been frozen and fed up, just wanting to sleep without any disturbances.
+        </p>
+        <p>But with me, you don’t have to hide. You never have to pretend.</p>
+        <p>
+          You can be on "negative 1% battery." You can have mood swings  honestly, I'd be worried if you didn't after dealing with all of that. You can be tired, messy, chaotic, or too tired to do anything. None of it changes how I see you. You don’t have to be the "strong one" all the time, and you don’t have to have everything figured out.
+        </p>
+        <p>
+          I am so proud of you. I’m proud of how strong you are even when you don’t feel strong. I’m proud of how honest you are, how you still laugh at my jokes on 3 hours of sleep, and how you protect your peace even when the world is exhausting.
+        </p>
+        <p>
+          Remember when we said slow and steady is how something real is built? Take your time coming back to your OG form  I’m not going anywhere.
+        </p>
+        <p>
+          The fact that out of everywhere, we ended up finding each other? That’s my favorite memory of all.
+        </p>
+        <p class="letter-sign">Merry Christmas ❤️</p>
+      </div>
+
+      <button id="btn-back" class="btn-back" type="button">Back to the snow globe</button>
+    </section>
+  </main>
+
+  <script>
+    const memories = [
+      { tag: "Memory 1", text: "The day we matched on Equal and ended up having a whole deep talk about green flags, accountability, and why \"clearing your conscience isn't real honesty\"  and you said \"Finally, someone said something I felt.\"" },
+      { tag: "Memory 2", text: "Two Nepalis in Dubai one in the kitchen on night shift, one a barista on evening shift  bonding over your big coffee tumbler that stays with you for 3–4 hours and tastes \"like wine\" to your senior barista." },
+      { tag: "Memory 3", text: "The \"10-year prescription\" joke when you were sick with a cold and said you didn't want medicine, just my jokes  and we agreed you'd keep laughing while I keep talking." },
+      { tag: "Memory 4", text: "Your \"Art of not giving a shit\" fit check in home PJs, the black-and-white striped top with the tan maxi skirt." },
+      { tag: "Memory 5", text: "Our running zodiac banter  \"Wayyy too high\" standards, me being an Aries on probation, and me calling you out for saying \"I am fan of my own mood\" as the most Cancer thing ever." },
+      { tag: "Memory 6", text: "That late-night voice note and \"Solo shift today 😭 Slept only 3–4 hrs\" + surviving on a Shark energy drink with lime  and me telling you that should be illegal." },
+      { tag: "Memory 7", text: "The moment you said \"I regret not going for trek\" and I asked \"Want me to pack our bags?\"  and the fact that out of everywhere, we ended up finding each other." }
+    ];
+
+    const snowInside = document.getElementById('snow-inside');
+    for (let i = 0; i < 38; i++) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      const size = 2 + Math.random() * 4;
+      d.style.width = size + 'px';
+      d.style.height = size + 'px';
+      d.style.left = (Math.random() * 100) + '%';
+      d.style.animationDelay = (-Math.random() * 4) + 's';
+      d.style.animationDuration = (3 + Math.random() * 2.5) + 's';
+      snowInside.appendChild(d);
+    }
+
+    const dotsRow = document.getElementById('dots-row');
+    memories.forEach(() => {
+      const dot = document.createElement('span');
+      dot.className = 'prog-dot';
+      dotsRow.appendChild(dot);
+    });
+    const dotEls = document.querySelectorAll('.prog-dot');
+
+    let unlocked = 0;
+    const globeWrap = document.getElementById('globe-wrap');
+    const globe = document.getElementById('globe');
+    const counter = document.getElementById('counter');
+    const memoryTag = document.getElementById('memory-tag');
+    const memoryText = document.getElementById('memory-text');
+    const btnGift = document.getElementById('btn-gift');
+
+    function shakeGlobe() {
+      globeWrap.classList.remove('shake');
+      void globeWrap.offsetWidth;
+      globeWrap.classList.add('shake');
+
+      globe.classList.add('swirl');
+      setTimeout(() => globe.classList.remove('swirl'), 1200);
+
+      if (unlocked < memories.length) {
+        const item = memories[unlocked];
+        dotEls[unlocked].classList.add('unlocked');
+        unlocked++;
+        memoryTag.textContent = item.tag;
+        memoryText.textContent = item.text;
+        counter.textContent = `${unlocked} / ${memories.length} memories unlocked`;
+
+        if (unlocked === memories.length) {
+          globe.classList.add('complete');
+          btnGift.classList.add('show');
+        }
+      }
+    }
+
+    globeWrap.addEventListener('click', shakeGlobe);
+    globeWrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        shakeGlobe();
+      }
+    });
+
+    function dropConfetti() {
+      const icons = ['❤️', '❄️', '✨', '🎄'];
+      for (let i = 0; i < 28; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+        el.style.animationDelay = (Math.random() * 0.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5500);
+      }
+    }
+
+    btnGift.addEventListener('click', () => {
+      document.getElementById('scene-globe').classList.remove('active');
+      document.getElementById('scene-letter').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      dropConfetti();
+    });
+
+    document.getElementById('btn-back').addEventListener('click', () => {
+      document.getElementById('scene-letter').classList.remove('active');
+      document.getElementById('scene-globe').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
